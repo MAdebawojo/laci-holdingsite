@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: #F4F1E9;
+    color: #333B3D;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    color: #173B43;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Hairline dividers and accents */
+.gold-hairline {
+  border-color: rgba(213, 168, 91, 0.35);
+}
+
+.gold-gradient-border {
+  border-image: linear-gradient(to right, rgba(213, 168, 91, 0.6), rgba(213, 168, 91, 0.1)) 1;
+}
+
+/* Active navigation link styling */
+.nav-link-active {
+  position: relative;
+  color: #173B43;
+  font-weight: 600;
+}
+
+.nav-link-active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: #D5A85B;
+  border-radius: 9999px;
+}
+
+/* Accessible focus outline */
+*:focus-visible {
+  outline: 2px solid #286B70;
+  outline-offset: 3px;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-delay: -1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    background-attachment: initial !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+}
