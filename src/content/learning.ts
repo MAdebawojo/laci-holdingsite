@@ -29,7 +29,7 @@ export const learningContent = {
   enrolmentInfo: {
     title: 'Enrolment information',
     table: [
-      { label: 'Current position', value: 'Anticipated enrolment' },
+      // { label: 'Current position', value: 'Anticipated enrolment' },
       { label: 'Anticipated enrolment', value: 'Q2 2027' },
       { label: 'Enrolment dates', value: 'To be confirmed' },
       { label: 'Programme fees', value: 'To be confirmed' },
