@@ -19,7 +19,7 @@ export const approachContent = {
     {
       id: 'priority-2',
       badge: '02',
-      title: 'Competency-focused education',
+      title: 'Competency-based education',
       description:
         'Emphasising the practical knowledge, skills and professional behaviours required in real care environments.',
     },
@@ -40,7 +40,7 @@ export const approachContent = {
     {
       id: 'priority-5',
       badge: '05',
-      title: 'Practice and workplace experience',
+      title: 'Workplace and Practice Placement',
       description:
         'Seeking to connect education with practical experience through appropriate placements, supervised learning and engagement with healthcare and aged-care providers.',
     },

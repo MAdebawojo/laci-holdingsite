@@ -38,6 +38,15 @@ export const partnershipsContent = {
       description:
         'LACI offers an opportunity to engage with the development of a specialist education and workforce platform in an important and evolving area of healthcare. We welcome discussions with potential investors and strategic partners interested in institutional development, educational programmes, digital learning, practical training, research and innovation.',
     },
+    {
+      id: 'ecosystem',
+      title: 'LivingIn Care Ecosystem',
+      description:
+        `Lagos Aged-Care Institute (LACI) Academy is part of the LivingIn Care Ecosystem.
+1. Learn: LACI Academy and LivingIn Learn.
+2. Work: LivingIn Pipeline, apprenticeship and placement services.
+3. Care and Impact: LivingIn Care services, LivingIn Care Foundation and its community hubs and programmes`,
+    },
   ] as CardItem[],
   workTogetherBand: {
     heading: "Let's work together",

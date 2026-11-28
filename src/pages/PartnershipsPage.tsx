@@ -5,6 +5,7 @@ import { PageHero } from '../components/ui/PageHero';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { Card } from '../components/ui/Card';
 import { CtaBand } from '../components/ui/CtaBand';
+import { PartnershipMatcher } from '../components/partnerships/PartnershipMatcher';
 
 export const PartnershipsPage: React.FC = () => {
   const { header, intro, categories, workTogetherBand } = partnershipsContent;
@@ -24,13 +25,18 @@ export const PartnershipsPage: React.FC = () => {
         <p className="text-xl font-medium text-teal-deep leading-relaxed">{intro}</p>
       </section>
 
+      {/* Interactive Partnership Matcher */}
+      <section className="py-10 px-4 sm:px-6 lg:px-10 xl:px-12 max-w-[1400px] mx-auto">
+        <PartnershipMatcher />
+      </section>
+
       {/* 5 Partnership Types as Cards */}
-      <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-y border-gold-hairline">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-10 xl:px-12 bg-white border-y border-gold-hairline">
+        <div className="max-w-[1400px] mx-auto">
           <SectionHeading
             badge="Collaborative Streams"
             title="Partnership Categories"
-            lead="We invite dialogue across five core domains to build sustainable, high-quality aged-care models."
+            lead="We invite dialogue across six core domains to build sustainable, high-quality aged-care models."
             className="mb-12"
           />
 

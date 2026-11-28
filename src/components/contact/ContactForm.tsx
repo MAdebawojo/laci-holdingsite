@@ -2,11 +2,12 @@ import React, { useEffect, useState, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useSearchParams } from 'react-router-dom';
-import { CheckCircle2, AlertCircle, Loader2, Info, ArrowRight, X } from 'lucide-react';
+import { CheckCircle2, AlertCircle, Loader2, Info, ArrowRight, X, RefreshCw } from 'lucide-react';
 import { enquirySchema, EnquiryFormData } from '../../lib/validation';
 import { submitEnquiry, EnquirySubmissionError } from '../../lib/submitEnquiry';
 import { contactContent } from '../../content/contact';
 import { Button } from '../ui/Button';
+import { ConfettiCanvas } from '../ui/ConfettiCanvas';
 
 interface SubmissionState {
   success: boolean;
@@ -14,10 +15,28 @@ interface SubmissionState {
   details?: Array<{ field?: string; message: string }>;
 }
 
+interface CaptchaChallenge {
+  left: number;
+  right: number;
+  answer: number;
+}
+
+function createCaptchaChallenge(): CaptchaChallenge {
+  const left = Math.floor(Math.random() * 8) + 2;
+  const right = Math.floor(Math.random() * 8) + 2;
+  return { left, right, answer: left + right };
+}
+
 export const ContactForm: React.FC = () => {
   const [searchParams] = useSearchParams();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showConfetti, setShowConfetti] = useState(false);
   const [submissionStatus, setSubmissionStatus] = useState<SubmissionState | null>(null);
+  const [captchaChallenge, setCaptchaChallenge] = useState<CaptchaChallenge>(
+    createCaptchaChallenge
+  );
+  const [captchaAnswer, setCaptchaAnswer] = useState('');
+  const [captchaError, setCaptchaError] = useState('');
   const statusRef = useRef<HTMLDivElement>(null);
 
   const {
@@ -65,8 +84,21 @@ export const ContactForm: React.FC = () => {
   }, [submissionStatus]);
 
   const onSubmit = async (data: EnquiryFormData) => {
+    if (!captchaAnswer.trim()) {
+      setCaptchaError('Please complete the verification question.');
+      return;
+    }
+
+    if (Number(captchaAnswer) !== captchaChallenge.answer) {
+      setCaptchaError('That answer is incorrect. Please try the new question.');
+      setCaptchaChallenge(createCaptchaChallenge());
+      setCaptchaAnswer('');
+      return;
+    }
+
     setIsSubmitting(true);
     setSubmissionStatus(null);
+    setCaptchaError('');
 
     try {
       const result = await submitEnquiry(data);
@@ -74,7 +106,10 @@ export const ContactForm: React.FC = () => {
         success: true,
         message: result.message || contactContent.formNotes.submissionSuccess,
       });
+      setShowConfetti(true);
       reset();
+      setCaptchaChallenge(createCaptchaChallenge());
+      setCaptchaAnswer('');
     } catch (error: unknown) {
       if (error instanceof EnquirySubmissionError) {
         setSubmissionStatus({
@@ -98,6 +133,9 @@ export const ContactForm: React.FC = () => {
 
   return (
     <div className="relative bg-white rounded-2xl border border-gold-hairline p-6 sm:p-10 shadow-soft overflow-hidden">
+      {/* Interactive celebratory confetti burst on successful enquiry */}
+      <ConfettiCanvas active={showConfetti} onComplete={() => setShowConfetti(false)} />
+
       {/* Top Animated Progress/Shimmer Bar when Submitting */}
       {isSubmitting && (
         <div
@@ -374,6 +412,58 @@ export const ContactForm: React.FC = () => {
                 className="mt-1.5 text-xs text-red-600 font-medium"
               >
                 {errors.message.message}
+              </p>
+            )}
+          </div>
+
+          {/* Simple submission CAPTCHA */}
+          <div>
+            <label htmlFor="captchaAnswer" className="block text-sm font-semibold text-charcoal mb-1.5">
+              Verification <span className="text-red-600">*</span>
+            </label>
+            <div className="flex items-center gap-3">
+              <div
+                className="flex items-center justify-center min-w-28 px-4 py-2.5 rounded-lg border border-gold-hairline bg-ivory-light/60 text-teal-deep font-semibold tabular-nums"
+                aria-label={`What is ${captchaChallenge.left} plus ${captchaChallenge.right}?`}
+              >
+                {captchaChallenge.left} + {captchaChallenge.right} = ?
+              </div>
+              <input
+                id="captchaAnswer"
+                type="number"
+                inputMode="numeric"
+                value={captchaAnswer}
+                onChange={(event) => {
+                  setCaptchaAnswer(event.target.value);
+                  if (captchaError) setCaptchaError('');
+                }}
+                aria-required="true"
+                aria-invalid={captchaError ? 'true' : 'false'}
+                aria-describedby={captchaError ? 'captcha-error' : undefined}
+                className={`w-full max-w-32 px-4 py-2.5 rounded-lg border text-charcoal text-sm transition-colors focus:ring-2 focus:ring-teal-healthcare focus:outline-none disabled:bg-ivory-warm/50 disabled:cursor-not-allowed ${
+                  captchaError
+                    ? 'border-red-500 bg-red-50/30'
+                    : 'border-gold-hairline hover:border-gold-warm bg-ivory-light/40 focus:bg-white'
+                }`}
+                placeholder="Answer"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  setCaptchaChallenge(createCaptchaChallenge());
+                  setCaptchaAnswer('');
+                  setCaptchaError('');
+                }}
+                className="inline-flex items-center justify-center w-11 h-11 rounded-lg border border-gold-hairline text-teal-deep hover:bg-ivory-light transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-healthcare"
+                aria-label="Generate a new verification question"
+                title="New question"
+              >
+                <RefreshCw className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+            {captchaError && (
+              <p id="captcha-error" role="alert" className="mt-1.5 text-xs text-red-600 font-medium">
+                {captchaError}
               </p>
             )}
           </div>

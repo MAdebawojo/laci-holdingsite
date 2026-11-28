@@ -4,7 +4,7 @@ import { CardItem } from './types';
 export const aboutContent = {
   header: {
     badge: 'About LACI',
-    title: 'Advancing aged-care education and professional development',
+    title: 'Advancing aged-care education and professional development across Africa',
   },
   narrative: [
     'LACI - Lagos Aged-Care Institute is an emerging specialist institution dedicated to aged-care education, professional training, workforce development and innovation.',
@@ -12,7 +12,7 @@ export const aboutContent = {
   ],
   vision: {
     title: 'Our vision',
-    text: 'To become a leading centre for aged-care education, professional development and innovation in Africa.',
+    text: 'To become a global leader in aged-care education, professional development and innovation in Africa.',
   },
   mission: {
     title: 'Our mission',

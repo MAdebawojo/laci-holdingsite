@@ -1,6 +1,7 @@
 import React from 'react';
 import { Mail, Phone, MapPin } from 'lucide-react';
 import { contactContent } from '../../content/contact';
+import { CopyButton } from '../ui/CopyButton';
 
 export const ContactDetailsTable: React.FC = () => {
   const { contactChannels, contactDetailsTitle } = contactContent;
@@ -25,13 +26,16 @@ export const ContactDetailsTable: React.FC = () => {
     // Email channel
     if (lower.includes('email') && details.includes('@')) {
       return (
-        <a
-          href={`mailto:${details.trim()}`}
-          className="text-teal-deep font-medium hover:text-teal-healthcare underline-offset-4 hover:underline transition-colors inline-block leading-relaxed"
-          aria-label={`Send email to ${details.trim()}`}
-        >
-          {details}
-        </a>
+        <div className="flex items-center space-x-2">
+          <a
+            href={`mailto:${details.trim()}`}
+            className="text-teal-deep font-medium hover:text-teal-healthcare underline-offset-4 hover:underline transition-colors inline-block leading-relaxed"
+            aria-label={`Send email to ${details.trim()}`}
+          >
+            {details}
+          </a>
+          <CopyButton text={details.trim()} label="Copy email address" />
+        </div>
       );
     }
 
@@ -45,21 +49,29 @@ export const ContactDetailsTable: React.FC = () => {
           : details;
 
       return (
-        <a
-          href={`tel:${cleanPhone}`}
-          className="text-teal-deep font-medium hover:text-teal-healthcare underline-offset-4 hover:underline transition-colors inline-block leading-relaxed"
-          aria-label={`Call LACI at ${formattedPhone}`}
-        >
-          {formattedPhone}
-        </a>
+        <div className="flex items-center space-x-2">
+          <a
+            href={`tel:${cleanPhone}`}
+            className="text-teal-deep font-medium hover:text-teal-healthcare underline-offset-4 hover:underline transition-colors inline-block leading-relaxed"
+            aria-label={`Call LACI at ${formattedPhone}`}
+          >
+            {formattedPhone}
+          </a>
+          <CopyButton text={formattedPhone} label="Copy phone number" />
+        </div>
       );
     }
 
     // Institutional address: Preserves structured newlines with exact baseline alignment
     return (
-      <address className="not-italic text-charcoal/90 text-sm leading-relaxed whitespace-pre-line font-normal">
-        {details}
-      </address>
+      <div className="flex items-start justify-between group">
+        <address className="not-italic text-charcoal/90 text-sm leading-relaxed whitespace-pre-line font-normal">
+          {details}
+        </address>
+        <div className="pt-0.5 ml-2">
+          <CopyButton text={details} label="Copy institutional address" />
+        </div>
+      </div>
     );
   };
 

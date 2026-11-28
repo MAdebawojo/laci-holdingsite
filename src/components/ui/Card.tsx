@@ -65,7 +65,7 @@ export const Card: React.FC<CardProps> = ({
         </h3>
 
         <p
-          className={`text-base leading-relaxed ${
+          className={`text-base leading-relaxed whitespace-pre-line ${
             variant === 'teal' ? 'text-ivory-warm/85' : 'text-charcoal-muted'
           }`}
         >

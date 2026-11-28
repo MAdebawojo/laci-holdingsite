@@ -1,13 +1,14 @@
 import React from 'react';
-import { ArrowRight, Compass, BookOpen, Users, Microscope, Handshake } from 'lucide-react';
+import { ArrowRight, Compass } from 'lucide-react';
 import { homeContent } from '../content/home';
 import { siteImages } from '../content/images';
 import { Button } from '../components/ui/Button';
 import { PillarStrip } from '../components/ui/PillarStrip';
 import { SectionHeading } from '../components/ui/SectionHeading';
-import { Card } from '../components/ui/Card';
 import { EnrolmentNotice } from '../components/ui/EnrolmentNotice';
 import { CtaBand } from '../components/ui/CtaBand';
+import { DemographicPulse } from '../components/home/DemographicPulse';
+import { InteractivePillarExplorer } from '../components/home/InteractivePillarExplorer';
 
 export const HomePage: React.FC = () => {
   const {
@@ -75,7 +76,7 @@ export const HomePage: React.FC = () => {
                     variant="primary"
                     size="lg"
                     href={hero.primaryCta.href}
-                    className="rounded-full px-8 py-3.5 bg-teal-deep hover:bg-teal-hover shadow-md font-semibold text-base"
+                    className="rounded-full px-8 py-3.5 bg-teal-deep hover:bg-teal-hover shadow-md font-semibold text-base transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
                   >
                     <span>{hero.primaryCta.label}</span>
                     <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
@@ -85,7 +86,7 @@ export const HomePage: React.FC = () => {
                     variant="secondary"
                     size="lg"
                     href={hero.secondaryCta.href}
-                    className="rounded-full px-8 py-3.5 border-2 border-teal-deep text-teal-deep hover:bg-teal-deep/5 font-semibold text-base"
+                    className="rounded-full px-8 py-3.5 border-2 border-teal-deep text-teal-deep hover:bg-teal-deep/5 font-semibold text-base transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
                   >
                     <span>{hero.secondaryCta.label}</span>
                     <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
@@ -134,9 +135,12 @@ export const HomePage: React.FC = () => {
             ))}
           </div>
         </div>
+
+        {/* Interactive Demographic Pulse & Ecosystem Explorer */}
+        <DemographicPulse />
       </section>
 
-      {/* 3. WHAT WE DO (4 Cards) */}
+      {/* 3. WHAT WE DO (Interactive Pillar Hub) */}
       <section className="py-20 sm:py-28 px-4 sm:px-6 lg:px-10 xl:px-12 bg-white border-y border-gold-hairline">
         <div className="max-w-[1400px] mx-auto">
           <SectionHeading
@@ -146,29 +150,19 @@ export const HomePage: React.FC = () => {
             className="mb-14"
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-            {whatWeDo.items.map((item, index) => {
-              const icons = [BookOpen, Users, Microscope, Handshake];
-              const IconComp = icons[index % icons.length];
-              return (
-                <Card
-                  key={item.id}
-                  title={item.title}
-                  description={item.description}
-                  icon={<IconComp className="w-6 h-6" />}
-                  variant="ivory"
-                />
-              );
-            })}
-          </div>
+          <InteractivePillarExplorer />
         </div>
       </section>
 
-      {/* 4. OUR APPROACH (Deep-teal band) */}
+      {/* 4. OUR APPROACH (Deep-teal band with ambient glow) */}
       <section className="py-20 sm:py-28 px-4 sm:px-6 lg:px-10 xl:px-12 bg-teal-deep text-white relative overflow-hidden">
         <div
           aria-hidden="true"
           className="absolute -right-16 -bottom-16 w-96 h-96 rounded-full bg-teal-healthcare/30 blur-3xl pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -left-16 -top-16 w-80 h-80 rounded-full bg-gold-warm/15 blur-3xl pointer-events-none"
         />
 
         <div className="max-w-5xl mx-auto text-center relative z-10 space-y-6">
@@ -189,7 +183,7 @@ export const HomePage: React.FC = () => {
 
       {/* 5. LEARNING WITH PURPOSE */}
       <section className="py-20 sm:py-28 px-4 sm:px-6 lg:px-10 xl:px-12 max-w-[1400px] mx-auto">
-        <div className="bg-ivory-light border border-gold-hairline rounded-2xl p-8 sm:p-12 lg:p-16 shadow-soft">
+        <div className="bg-ivory-light border border-gold-hairline rounded-2xl p-8 sm:p-12 lg:p-16 shadow-soft hover:shadow-lift transition-shadow duration-300">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-6">
               <span className="text-xs uppercase tracking-widest font-semibold text-gold-text">
@@ -230,10 +224,15 @@ export const HomePage: React.FC = () => {
             </div>
 
             <div className="lg:col-span-4 flex justify-center">
-              <div className="w-full max-w-sm p-6 rounded-xl bg-white border border-gold-hairline shadow-sm space-y-4">
-                <h3 className="font-bold font-display text-teal-deep text-lg">
-                  Foundation Certificate
-                </h3>
+              <div className="w-full max-w-sm p-6 sm:p-7 rounded-2xl bg-white border border-gold-hairline shadow-soft space-y-4 hover:border-gold-warm transition-all duration-200">
+                <div className="flex items-center justify-between">
+                  <h3 className="font-bold font-display text-teal-deep text-lg">
+                    Foundation Certificate
+                  </h3>
+                  <span className="px-2 py-0.5 rounded-full bg-gold-subtle text-gold-text text-[10px] font-bold uppercase tracking-wider">
+                    Q2 2027
+                  </span>
+                </div>
                 <p className="text-xs text-charcoal-muted leading-relaxed">
                   {learningWithPurpose.enrolmentNotice.details}
                 </p>
